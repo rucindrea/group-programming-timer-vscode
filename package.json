@@ -1,0 +1,175 @@
+{
+  "name": "group-programming-timer",
+  "displayName": "Group Programming Timer",
+  "description": "A timer extension for group programming sessions (also called \"mob programming\" or \"ensemble programming\" sessions)",
+  "version": "0.0.1",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rucindrea/group-programming-timer-vscode"
+  },
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "groupProgrammingTimer.start",
+        "title": "Start Timer",
+        "category": "GroupTimer"
+      },
+      {
+        "command": "groupProgrammingTimer.stop",
+        "title": "Stop Timer",
+        "category": "GroupTimer"
+      },
+      {
+        "command": "groupProgrammingTimer.reset",
+        "title": "Reset Timer",
+        "category": "GroupTimer"
+      },
+      {
+        "command": "groupProgrammingTimer.toggle",
+        "title": "Toggle Timer",
+        "category": "GroupTimer"
+      },
+      {
+        "command": "groupProgrammingTimer.openPanel",
+        "title": "Open GroupTimer",
+        "category": "GroupTimer",
+        "icon": "$(clock)"
+      },
+      {
+        "command": "groupProgrammingTimer.setTime",
+        "title": "Set Timer Duration",
+        "category": "GroupTimer"
+      },
+      {
+        "command": "groupProgrammingTimer.addMember",
+        "title": "Add Member",
+        "category": "GroupTimer"
+      },
+      {
+        "command": "groupProgrammingTimer.removeMember",
+        "title": "Remove Member",
+        "category": "GroupTimer"
+      },
+      {
+        "command": "groupProgrammingTimer.clearMembers",
+        "title": "Clear All Members",
+        "category": "GroupTimer"
+      },
+      {
+        "command": "groupProgrammingTimer.rotateRoles",
+        "title": "Rotate roles",
+        "category": "GroupTimer"
+      },
+      {
+        "command": "groupProgrammingTimer.toggleRotateDriver",
+        "title": "Toggle: Rotate Driver",
+        "category": "GroupTimer"
+      },
+      {
+        "command": "groupProgrammingTimer.toggleStartTimerOnRotate",
+        "title": "Toggle: Start Timer on Rotate",
+        "category": "GroupTimer"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "groupProgrammingTimer.toggle",
+        "key": "ctrl+shift+t",
+        "mac": "cmd+shift+t",
+        "when": "!terminalFocus"
+      },
+      {
+        "command": "groupProgrammingTimer.openPanel",
+        "key": "ctrl+shift+g",
+        "mac": "cmd+shift+g"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "GroupProgrammingTimer",
+          "name": "GroupTimer",
+          "when": "liveshare:connected",
+          "icon": "$(clock)"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "groupProgrammingTimer.openPanel",
+          "when": "view == GroupProgrammingTimer",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Group Programming Timer",
+      "properties": {
+        "groupProgrammingTimer.autoStart": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically start timer when Live Share session begins"
+        },
+        "groupProgrammingTimer.showInStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show timer in status bar"
+        },
+        "groupProgrammingTimer.format": {
+          "type": "string",
+          "default": "mm:ss",
+          "description": "Timer display format",
+          "enum": [
+            "HH:mm:ss",
+            "mm:ss",
+            "H:mm:ss"
+          ]
+        },
+        "groupProgrammingTimer.defaultDuration": {
+          "type": "number",
+          "default": 5,
+          "description": "Default timer duration in minutes"
+        },
+        "groupProgrammingTimer.soundNotification": {
+          "type": "boolean",
+          "default": true,
+          "description": "Play sound when timer expires"
+        },
+        "groupProgrammingTimer.rotateDriver": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include Driver in role rotation (if false, only Navigator rotates)"
+        },
+        "groupProgrammingTimer.startTimerOnRotate": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically start/restart timer when rotating roles"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "16.x",
+    "typescript": "^4.9.4"
+  },
+  "extensionDependencies": [
+    "ms-vsliveshare.vsliveshare"
+  ]
+}
